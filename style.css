@@ -1,0 +1,198 @@
+:root {
+  --bg-body: #f0f8ff;
+  --bg-quiz: #ffffff;
+  --text-main: #333333;
+  --text-secondary: #555555;
+  --border: #e0e0e0;
+  --shadow: rgba(0,0,0,0.1);
+  --correct-bg: #d4edda;
+  --correct-text: #155724;
+  --correct-border: #28a745;
+  --wrong-bg: #f8d7da;
+  --wrong-text: #721c24;
+  --wrong-border: #dc3545;
+  --btn-next: #1890ff;
+  --btn-next-hover: #0b7dda;
+  --btn-restart: #ff4d4f;
+  --btn-restart-hover: #e63946;
+  --btn-continue: #52c41a;
+  --btn-continue-hover: #409c12;
+}
+
+[data-theme="dark"] {
+  --bg-body: #121212;
+  --bg-quiz: #1e1e1e;
+  --text-main: #e0e0e0;
+  --text-secondary: #aaaaaa;
+  --border: #444444;
+  --shadow: rgba(0,0,0,0.6);
+  --correct-bg: #1b5e20;
+  --correct-text: #c8e6c9;
+  --correct-border: #4caf50;
+  --wrong-bg: #5c1a1a;
+  --wrong-text: #ffcdd2;
+  --wrong-border: #e57373;
+  --btn-next: #4dabf7;
+  --btn-next-hover: #2196f3;
+  --btn-restart: #f44336;
+  --btn-restart-hover: #d32f2f;
+  --btn-continue: #66bb6a;
+  --btn-continue-hover: #4caf50;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 16px 8px;
+  background: var(--bg-body);
+  color: var(--text-main);
+  min-height: 100vh;
+  transition: background 0.4s, color 0.4s;
+}
+
+#quiz {
+  max-width: 920px;
+  margin: 0 auto;
+  background: var(--bg-quiz);
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px var(--shadow);
+  transition: all 0.4s;
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+h1 {
+  margin: 0;
+  color: var(--text-main);
+  font-size: 2.1rem;
+}
+
+#theme-toggle {
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+
+#theme-toggle:hover {
+  background: rgba(128,128,128,0.15);
+}
+
+h2 {
+  color: var(--text-main);
+  margin: 28px 0 16px;
+  line-height: 1.4;
+}
+
+.option {
+  padding: 16px 20px;
+  margin: 12px 0;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.22s;
+  font-size: 1.05rem;
+  user-select: none;
+  background: var(--bg-quiz);
+  color: var(--text-main);
+}
+
+.option:hover {
+  background: rgba(24, 144, 255, 0.08);
+  border-color: var(--btn-next);
+}
+
+.correct {
+  background: var(--correct-bg) !important;
+  color: var(--correct-text) !important;
+  border-color: var(--correct-border) !important;
+}
+
+.wrong {
+  background: var(--wrong-bg) !important;
+  color: var(--wrong-text) !important;
+  border-color: var(--wrong-border) !important;
+}
+
+button {
+  padding: 12px 28px;
+  margin: 8px 6px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  color: white;
+  transition: background 0.2s;
+}
+
+#next     { background: var(--btn-next); }
+#next:hover     { background: var(--btn-next-hover); }
+#restart  { background: var(--btn-restart); }
+#restart:hover  { background: var(--btn-restart-hover); }
+#continue { background: var(--btn-continue); }
+#continue:hover { background: var(--btn-continue-hover); }
+#restart-from-end {
+  padding: 16px 64px;
+  font-size: 1.15rem;
+  background: var(--btn-continue);
+}
+#restart-from-end:hover { background: var(--btn-continue-hover); }
+
+#result {
+  margin: 24px 0;
+  font-size: 1.15rem;
+  font-weight: bold;
+  text-align: center;
+  min-height: 32px;
+  color: var(--text-main);
+}
+
+#progress {
+  text-align: center;
+  font-size: 1.05rem;
+  margin-bottom: 20px;
+  color: var(--text-secondary);
+}
+
+#controls {
+  text-align: center;
+  margin: 24px 0;
+}
+
+#end-screen {
+  display: none;
+  text-align: center;
+  margin-top: 48px;
+}
+
+#end-screen h2 {
+  color: var(--correct-border);
+  margin-bottom: 20px;
+}
+
+#final-score {
+  font-size: 1.6rem;
+  font-weight: bold;
+  margin: 24px 0;
+  color: var(--text-main);
+}
+
+@media (max-width: 640px) {
+  #quiz { padding: 16px; }
+  h1 { font-size: 1.8rem; }
+  .option { font-size: 1rem; padding: 14px 16px; }
+  button { padding: 10px 20px; font-size: 0.95rem; }
+  #restart-from-end { padding: 14px 48px; }
+  .header-row { flex-direction: column; align-items: flex-start; }
+}

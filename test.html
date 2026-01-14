@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ky" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>География Кыргызстана — Мамлекеттик аттестациялык сынак</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="quiz">
+    <div class="header-row">
+      <h1>География Кыргызстана — Мамлекеттик аттестациялык сынак</h1>
+      <button id="theme-toggle" title="Тема өзгөртүү">🌙</button>
+    </div>
+
+    <div id="progress">Вопрос <span id="current">1</span> / <span id="total">..</span></div>
+    <h2 id="question"></h2>
+    <div id="options"></div>
+    
+    <div id="controls">
+      <button id="next" style="display:none;">Следующий вопрос →</button>
+      <button id="restart" style="display:none;">Начать сначала</button>
+      <button id="continue" style="display:none;">Продолжить</button>
+    </div>
+    
+    <div id="result"></div>
+
+    <div id="end-screen">
+      <h2>Тест закончился</h2>
+      <p id="final-score"></p>
+      <button id="restart-from-end">Начать сначала</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
